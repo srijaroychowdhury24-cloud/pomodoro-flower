@@ -7,7 +7,6 @@ const PomodorFlower = () => {
   const [hoursComplete, setHoursComplete] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState(3600); // 1 hour per petal
-  const [sessionCount, setSessionCount] = useState(0);
   const timerRef = useRef(null);
 
   // Load saved progress from localStorage
@@ -42,7 +41,6 @@ const PomodorFlower = () => {
       setIsRunning(false);
       setHoursComplete(prev => prev + 1);
       setTimeRemaining(3600); // 1 hour
-      setSessionCount(prev => prev + 1);
     }
     return () => clearTimeout(timerRef.current);
   }, [isRunning, timeRemaining]);
@@ -66,7 +64,6 @@ const PomodorFlower = () => {
 
   const resetProgress = () => {
     setHoursComplete(0); // Clear all petals
-    setSessionCount(0);
     setTimeRemaining(3600); // Reset to 1 hour
     setIsRunning(false);
     if (window.localStorage) localStorage.removeItem('pomodoro-progress');
